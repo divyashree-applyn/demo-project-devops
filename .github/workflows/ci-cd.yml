@@ -31,7 +31,8 @@ jobs:
 
       - name: Build and push image
         env:
-          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          AWS_REGION: ap-south-1
+          ECR_REPOSITORY: non-prod/insights-applyn-cloud
         run: |
           docker build -t $REGISTRY/$ECR_REPOSITORY:${{ github.sha }} -t $REGISTRY/$ECR_REPOSITORY:latest .
           docker push --all-tags $REGISTRY/$ECR_REPOSITORY
